@@ -1,0 +1,58 @@
+
+
+@startuml clases sistemas
+
+class sistema{
+    - id: int
+    - nombre: String
+    - descripcion: String
+    - estado: String
+    - fechaCreacion: Date
+    - fechaActualizacion: Date
+    - fechaEliminacion: Date
+    + getId(): int
+}
+
+class registrar sistema{
+    + registrarSistema(sistema: sistema): void
+    + actualizarSistema(sistema: sistema): void
+    + eliminarSistema(id: int): void
+    + listarSistemas(): List<sistema>
+}
+
+
+class notificacion{
+    - id: int
+    - mensaje: String
+    - fechaEnvio: Date
+    - estado: String
+    + getId(): int
+}
+
+
+
+class bloquearUsuario{
+    + bloquearUsuario(id: int): void
+    + desbloquearUsuario(id: int): void
+    + listarUsuariosBloqueados(): List<usuario>
+}
+
+class usuario{
+    - id: int
+    - nombre: String
+    - email: String
+    - estado: String
+    - fechaCreacion: Date
+    - fechaActualizacion: Date
+    - fechaEliminacion: Date
+    + getId(): int
+}
+
+sistema "1"--"*" notificacion : genera >
+sistema "1"--"*" usuario : administra >
+usuario "1"--"1" bloquearUsuario : gestiona >
+sistema "1"--"1" registrarsistema : gestiona >
+sistema "1"--"1" bloquearUsuario : gestiona >
+
+
+@enduml

@@ -1,0 +1,26 @@
+@startuml ingenieria
+left to right direction
+actor "Administrador" as actoradmin
+actor "Usuario" as actoruser 
+
+rectangle "Gestion de sistemas" as gestionSistemas {
+    usecase "Registrar sistema" as UC1
+    usecase "Actualizar sistema" as UC2
+    usecase "bloquear usuario" as UC3
+    usecase "Listar sistemas" as UC4
+    usecase "Generar notificacion" as UC5
+}
+
+actoradmin --> UC1
+actoradmin --> UC2
+actoradmin --> UC3
+actoradmin --> UC4
+actoradmin --> UC5
+
+actoruser --> UC5
+actoruser --> UC3
+actoruser --> UC4
+actoruser --> UC1
+
+
+
